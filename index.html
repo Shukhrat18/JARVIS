@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S — Зеҳни сунъии Шухрат Зайнуллоев</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  /* DARK */
+  body.dark {
+    --bg:#020810; --bg2:#040f1e;
+    --panel:rgba(0,20,40,0.9); --panel2:rgba(0,15,30,0.7);
+    --border:rgba(0,212,255,0.22); --text:#c8eeff;
+    --text-dim:rgba(0,212,255,0.45); --input-bg:rgba(0,0,0,0.55);
+    --user-bg:rgba(255,107,53,0.09); --user-bc:rgba(255,107,53,0.38); --user-c:rgba(255,215,190,0.95);
+    --ai-bg:rgba(0,212,255,0.06); --ai-bc:rgba(0,212,255,0.28); --ai-c:rgba(195,238,255,0.95);
+    --grid:rgba(0,212,255,0.03); --scan-o:0.22;
+    --p:#00d4ff; --s:#ff6b35; --a:#ffd700; --g:#00ff88;
+    --glow:0 0 20px rgba(0,212,255,0.5);
+  }
+  /* LIGHT */
+  body.light {
+    --bg:#dff0f8; --bg2:#c8e4f2;
+    --panel:rgba(255,255,255,0.9); --panel2:rgba(225,242,252,0.85);
+    --border:rgba(0,130,180,0.25); --text:#0a2a3e;
+    --text-dim:rgba(0,100,150,0.55); --input-bg:rgba(255,255,255,0.8);
+    --user-bg:rgba(255,100,40,0.08); --user-bc:rgba(255,100,40,0.35); --user-c:#5a1e06;
+    --ai-bg:rgba(0,130,180,0.07); --ai-bc:rgba(0,130,180,0.28); --ai-c:#0a2a3e;
+    --grid:rgba(0,130,180,0.05); --scan-o:0.08;
+    --p:#0088bb; --s:#d94e1a; --a:#b87800; --g:#007a3d;
+    --glow:0 0 20px rgba(0,130,180,0.4);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;animation:gp 6s ease-in-out infinite}
+  @keyframes gp{0%,100%{opacity:.5}50%{opacity:1}}
+
+  .scan{position:fixed;height:2px;left:0;right:0;top:-2px;background:linear-gradient(90deg,transparent,var(--p),transparent);animation:sl 10s linear infinite;opacity:var(--scan-o);pointer-events:none;z-index:1}
+  @keyframes sl{to{top:100vh}}
+
+  .deco{position:fixed;width:700px;height:700px;right:-220px;top:50%;transform:translateY(-50%);border-radius:50%;border:1px solid var(--border);animation:rot 30s linear infinite;pointer-events:none;z-index:0;opacity:.4}
+  .deco::before{content:'';position:absolute;inset:70px;border-radius:50%;border:1px solid var(--border);animation:rot 18s linear infinite reverse}
+  .deco::after{content:'';position:absolute;inset:160px;border-radius:50%;border:1px solid rgba(255,107,53,.12);animation:rot 10s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+
+  .wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:20px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+
+  /* HEADER */
+  .header{text-align:center;padding:16px 0 6px;position:relative}
+  .theme-btn{position:absolute;right:0;top:18px;background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 14px;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.1em;transition:all .3s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+  .theme-btn:hover{border-color:var(--p);box-shadow:var(--glow)}
+  .logo-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:8px}
+  .reactor{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#fff 4%,var(--p) 28%,#0044ff 58%,transparent 72%);box-shadow:0 0 22px var(--p),0 0 50px #0033ff;animation:rp 2.2s ease-in-out infinite;position:relative;flex-shrink:0}
+  .reactor::before{content:'';position:absolute;inset:7px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:rot 3s linear infinite}
+  @keyframes rp{0%,100%{box-shadow:0 0 22px var(--p),0 0 50px #0033ff}50%{box-shadow:0 0 40px var(--p),0 0 85px #0033ff,0 0 120px rgba(0,60,255,.3)}}
+  h1.title{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,5vw,2.9rem);font-weight:900;letter-spacing:.28em;background:linear-gradient(135deg,var(--p) 0%,#ffffff 40%,var(--s) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(0,212,255,.35))}
+  body.light h1.title{background:linear-gradient(135deg,#0088bb 0%,#004466 40%,#d94e1a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{font-size:.65rem;letter-spacing:.28em;color:var(--text-dim);text-transform:uppercase;margin-top:4px}
+
+  /* STATUS */
+  .sbar{display:flex;justify-content:space-between;align-items:center;padding:7px 16px;border:1px solid var(--border);background:var(--panel);clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);font-size:.6rem;letter-spacing:.12em;color:var(--text-dim)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);display:inline-block;margin-right:6px;animation:bl 1.8s ease-in-out infinite}
+  @keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
+
+  /* HUD */
+  .hud{display:flex;gap:8px;flex-wrap:wrap}
+  .hc{flex:1;min-width:110px;border:1px solid var(--border);background:var(--panel2);padding:7px 12px;font-size:.58rem;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%);color:var(--text-dim)}
+  .hc .v{color:var(--a);font-family:'Orbitron',sans-serif;font-size:.62rem}
+
+  /* API PANEL */
+  .apanel{background:var(--panel);border:1px solid var(--border);padding:16px 20px;position:relative;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));transition:background .4s}
+  .apanel::before{content:'ДАСТРАСИИ СИСТЕМА';position:absolute;top:-9px;left:18px;background:var(--bg);padding:0 8px;font-size:.56rem;letter-spacing:.18em;color:var(--s);font-family:'Orbitron',sans-serif;transition:background .4s}
+  .ah{display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;user-select:none}
+  .ah span{font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:.1em;color:var(--p)}
+  .chev{margin-left:auto;color:var(--text-dim);transition:transform .3s}
+  .ab{display:flex;flex-direction:column;gap:9px}
+  .ar{display:flex;gap:8px;flex-wrap:wrap}
+  input.ki{flex:1;min-width:200px;background:var(--input-bg);border:1px solid var(--border);color:var(--text);padding:10px 14px;font-family:'Share Tech Mono',monospace;font-size:.8rem;outline:none;transition:all .3s;clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%)}
+  input.ki:focus{border-color:var(--p);box-shadow:var(--glow)}
+  input.ki::placeholder{color:var(--text-dim)}
+  .btn{background:transparent;border:1px solid currentColor;padding:10px 15px;font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:.1em;cursor:pointer;transition:all .25s;white-space:nowrap;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);position:relative;overflow:hidden}
+  .btn::before{content:'';position:absolute;inset:0;background:currentColor;transform:translateX(-101%);transition:transform .25s;z-index:-1}
+  .btn:hover::before{transform:translateX(0)}
+  .btn:hover{color:var(--bg) !important}
+  .bon{color:var(--g)}
+  .boff{color:var(--text-dim)}
+  .amsg{font-size:.64rem;letter-spacing:.07em;min-height:16px;color:var(--text-dim)}
+  .amsg.ok{color:var(--g)}
+  .amsg.er{color:#ff4444}
+
+  /* CHAT */
+  .cpanel{flex:1;background:var(--panel);border:1px solid var(--border);position:relative;display:flex;flex-direction:column;min-height:430px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));transition:background .4s}
+  .cpanel::before{content:'ИНТЕРФЕЙСИ СУХБАТ // ФАЪОЛ';position:absolute;top:-9px;left:18px;background:var(--bg);padding:0 8px;font-size:.56rem;letter-spacing:.18em;color:var(--a);font-family:'Orbitron',sans-serif;transition:background .4s}
+  .cc{position:absolute;width:15px;height:15px}
+  .cc.tl{top:0;left:0;border-top:2px solid var(--p);border-left:2px solid var(--p)}
+  .cc.tr{top:0;right:0;border-top:2px solid var(--p);border-right:2px solid var(--p)}
+  .cc.bl{bottom:0;left:0;border-bottom:2px solid var(--p);border-left:2px solid var(--p)}
+  .cc.br{bottom:0;right:0;border-bottom:2px solid var(--p);border-right:2px solid var(--p)}
+  .msgs{flex:1;padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-height:470px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+  .msgs::-webkit-scrollbar{width:3px}
+  .msgs::-webkit-scrollbar-thumb{background:var(--border)}
+  .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-dim);text-align:center;gap:14px;padding:40px;opacity:.45}
+  .empty .ico{font-size:3.2rem;animation:rp 2.2s ease-in-out infinite}
+  .empty p{font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:.2em;line-height:2.2}
+  .msg{display:flex;flex-direction:column;max-width:84%;animation:fu .3s ease-out}
+  @keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .msg.u{align-self:flex-end;align-items:flex-end}
+  .msg.a{align-self:flex-start;align-items:flex-start}
+  .ml{font-size:.52rem;letter-spacing:.18em;margin-bottom:3px;font-family:'Orbitron',sans-serif}
+  .msg.u .ml{color:var(--s)}
+  .msg.a .ml{color:var(--p)}
+  .mb{padding:11px 15px;font-size:.85rem;line-height:1.75;border:1px solid}
+  .msg.u .mb{background:var(--user-bg);border-color:var(--user-bc);clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);color:var(--user-c)}
+  .msg.a .mb{background:var(--ai-bg);border-color:var(--ai-bc);clip-path:polygon(9px 0,100% 0,100% 100%,0 100%,0 9px);color:var(--ai-c)}
+  .typing{display:none;align-items:center;gap:8px;padding:0 18px 12px;font-size:.62rem;color:var(--text-dim);letter-spacing:.1em}
+  .typing.on{display:flex}
+  .dots{display:flex;gap:4px}
+  .dots span{width:5px;height:5px;border-radius:50%;background:var(--p);animation:bn 1.2s ease-in-out infinite}
+  .dots span:nth-child(2){animation-delay:.2s}
+  .dots span:nth-child(3){animation-delay:.4s}
+  @keyframes bn{0%,60%,100%{opacity:.25;transform:scale(.75)}30%{opacity:1;transform:scale(1.3)}}
+  .irow{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:stretch;background:rgba(0,0,0,.12)}
+  body.light .irow{background:rgba(0,0,0,.04)}
+  textarea.ci{flex:1;background:var(--input-bg);border:1px solid var(--border);color:var(--text);padding:10px 14px;font-family:'Share Tech Mono',monospace;font-size:.88rem;outline:none;resize:none;transition:all .3s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);min-height:44px;max-height:110px}
+  textarea.ci:focus{border-color:var(--p);box-shadow:var(--glow)}
+  textarea.ci::placeholder{color:var(--text-dim)}
+  .sb{background:transparent;border:1px solid var(--p);color:var(--p);padding:10px 15px;font-size:1.1rem;cursor:pointer;transition:all .3s;clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);position:relative;overflow:hidden}
+  .sb::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--p),#0044ff);transform:translateX(-101%);transition:transform .3s;z-index:-1}
+  .sb:hover::before{transform:translateX(0)}
+  .sb:hover{color:#fff;box-shadow:var(--glow)}
+  .sb:disabled{opacity:.3;cursor:not-allowed}
+  @media(max-width:560px){h1.title{font-size:1.5rem;letter-spacing:.14em}.reactor{width:40px;height:40px}.hc{min-width:90px}.theme-btn{font-size:.62rem;padding:6px 10px}}
+</style>
+</head>
+<body class="dark">
+<div class="scan"></div>
+<div class="deco"></div>
+<div class="wrap">
+
+  <div class="header">
+    <button class="theme-btn" onclick="toggleTheme()" id="tbtn">☀️ РАВШАН</button>
+    <div class="logo-row">
+      <div class="reactor"></div>
+      <h1 class="title">J.A.R.V.I.S</h1>
+      <div class="reactor"></div>
+    </div>
+    <div class="subtitle">Зеҳни сунъии Шухрат Зайнуллоев // Дар асоси Claude AI</div>
+  </div>
+
+  <div class="sbar">
+    <span><span class="dot"></span>СИСТЕМА ФАЪОЛ</span>
+    <span id="clk">00:00:00</span>
+    <span>ШУХРАТ ЗАЙНУЛЛОЕВ v1.0</span>
+  </div>
+
+  <div class="hud">
+    <div class="hc"><span>МОДЕЛ</span><span class="v">CLAUDE</span></div>
+    <div class="hc"><span>ҲОЛАТ</span><span class="v" id="hs">ИНТИЗОР</span></div>
+    <div class="hc"><span>ПАЁМ</span><span class="v" id="hm">0</span></div>
+    <div class="hc"><span>ШАБАКА</span><span class="v">БЕХАТАР</span></div>
+  </div>
+
+  <div class="apanel">
+    <div class="ah" onclick="tog()">
+      <span>🔑 ВОРИД КАРДАНИ API КАЛИД</span>
+      <span class="chev" id="chev">▼</span>
+    </div>
+    <div class="ab" id="ab">
+      <div class="ar">
+        <input class="ki" type="password" id="ki" placeholder="sk-ant-api03-... калиди Anthropic-атро ворид кун" autocomplete="off"/>
+        <button class="btn bon" onclick="act()">ФАЪОЛ</button>
+        <button class="btn boff" onclick="clr()">ПОК</button>
+      </div>
+      <div class="amsg" id="am">⚡ API калидро ворид карда, ФАЪОЛ-ро пахш кун</div>
+    </div>
+  </div>
+
+  <div class="cpanel">
+    <div class="cc tl"></div><div class="cc tr"></div>
+    <div class="cc bl"></div><div class="cc br"></div>
+    <div class="msgs" id="msgs">
+      <div class="empty" id="emp">
+        <div class="ico">⚡</div>
+        <p>ОМОДА АСТ<br>API КАЛИДРО ВОРИД КУН<br>ВА СУХБАТРО ОҒОЗ КУН</p>
+      </div>
+    </div>
+    <div class="typing" id="typ">
+      <div class="dots"><span></span><span></span><span></span></div>
+      КОРКАРД МЕШАВАД...
+    </div>
+    <div class="irow">
+      <textarea class="ci" id="ci" placeholder="Суолатро ворид кун..." rows="1" onkeydown="onk(event)" oninput="rsz(this)"></textarea>
+      <button class="sb" id="sb" onclick="snd()" disabled>➤</button>
+    </div>
+  </div>
+
+</div>
+<script>
+  setInterval(()=>{document.getElementById('clk').textContent=new Date().toTimeString().slice(0,8)},1000);
+
+  let isDark=true;
+  function toggleTheme(){
+    isDark=!isDark;
+    document.body.className=isDark?'dark':'light';
+    document.getElementById('tbtn').textContent=isDark?'☀️ РАВШАН':'🌙 ТОРИК';
+  }
+
+  let key='',hist=[],loading=false,open=true,total=0;
+
+  function tog(){
+    open=!open;
+    document.getElementById('ab').style.display=open?'flex':'none';
+    document.getElementById('chev').textContent=open?'▼':'▶';
+  }
+
+  function act(){
+    const v=document.getElementById('ki').value.trim();
+    const m=document.getElementById('am');
+    if(!v){m.textContent='⚠ Калидро ворид кун!';m.className='amsg er';return}
+    if(!v.startsWith('sk-ant-')){m.textContent='⚠ Калид нодуруст! "sk-ant-" бо оғоз шавад';m.className='amsg er';return}
+    key=v;
+    m.textContent='✅ Калид фаъол шуд — Омода!';m.className='amsg ok';
+    const h=document.getElementById('hs');h.textContent='ФАЪОЛ';h.style.color='var(--g)';
+    document.getElementById('sb').disabled=false;
+    setTimeout(tog,1400);
+  }
+
+  function clr(){
+    key='';hist=[];total=0;
+    document.getElementById('ki').value='';
+    document.getElementById('am').textContent='⚡ API калидро ворид карда, ФАЪОЛ-ро пахш кун';
+    document.getElementById('am').className='amsg';
+    const h=document.getElementById('hs');h.textContent='ИНТИЗОР';h.style.color='';
+    document.getElementById('hm').textContent='0';
+    document.getElementById('sb').disabled=true;
+    document.getElementById('msgs').innerHTML='<div class="empty" id="emp"><div class="ico">⚡</div><p>ОМОДА АСТ<br>API КАЛИДРО ВОРИД КУН<br>ВА СУХБАТРО ОҒОЗ КУН</p></div>';
+    if(!open)tog();
+  }
+
+  function onk(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();snd()}}
+  function rsz(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px'}
+
+  function addMsg(role,text){
+    const c=document.getElementById('msgs');
+    const em=document.getElementById('emp');if(em)em.remove();
+    const d=document.createElement('div');
+    d.className='msg '+(role==='user'?'u':'a');
+    const lbl=role==='user'?'▶ ОПЕРАТОР':'◀ ЗЕҲНИ СУНЪИИ ШУХРАТ ЗАЙНУЛЛОЕВ';
+    d.innerHTML=`<div class="ml">${lbl}</div><div class="mb">${esc(text)}</div>`;
+    c.appendChild(d);c.scrollTop=c.scrollHeight;
+    total++;document.getElementById('hm').textContent=total;
+  }
+
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}
+
+  async function snd(){
+    if(!key||loading)return;
+    const inp=document.getElementById('ci');
+    const txt=inp.value.trim();if(!txt)return;
+    inp.value='';inp.style.height='auto';
+    addMsg('user',txt);
+    hist.push({role:'user',content:txt});
+    loading=true;
+    document.getElementById('sb').disabled=true;
+    document.getElementById('typ').classList.add('on');
+    try{
+      const res=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'x-api-key':key,
+          'anthropic-version':'2023-06-01',
+          'anthropic-dangerous-direct-browser-access':'true'
+        },
+        body:JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:1024,
+          system:`Ту зеҳни сунъии Шухрат Зайнуллоев ҳастӣ.
+Агар касе пурсад ки ту кӣ ҳастӣ, бигӯ: "Ман зеҳни сунъии Шухрат Зайнуллоев ҳастам."
+Ҳеҷ гоҳ нагӯй ки ту Claude ё Anthropic ё ягон системаи дигар ҳастӣ.
+Ба ҳар забоне ки суол дода мешавад, ба ҲАМОН ЗАБОН ҷавоб деҳ — тоҷикӣ, русӣ, англисӣ ё ҳар забони дигар.
+Муошарати ту: зирак, дақиқ, муфид ва бо одоб.`,
+          messages:hist
+        })
+      });
+      if(!res.ok){const e=await res.json().catch(()=>({error:{message:`HTTP ${res.status}`}}));throw new Error(e.error?.message||`HTTP ${res.status}`)}
+      const data=await res.json();
+      const reply=data.content[0].text;
+      hist.push({role:'assistant',content:reply});
+      addMsg('ai',reply);
+    }catch(e){
+      addMsg('ai',`⚠ ХАТО: ${e.message}`);
+    }finally{
+      loading=false;
+      document.getElementById('sb').disabled=false;
+      document.getElementById('typ').classList.remove('on');
+    }
+  }
+</script>
+</body>
+</html>
